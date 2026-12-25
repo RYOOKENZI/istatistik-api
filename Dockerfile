@@ -4,11 +4,20 @@ FROM python:3.10-slim
 # Çalışma klasörümüzü belirliyoruz
 WORKDIR /app
 
-# Önce gereksinim dosyasını kopyalayıp kütüphaneleri kuruyoruz (SciPy vb. için)
+# Hugging Face önbellek yolu ve CPU performansı için ortam değişkenleri
+ENV HF_HOME=/root/.cache/huggingface \
+    TOKENIZERS_PARALLELISM=false \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+# 1) CPU-only PyTorch'u ayrı katmanda kuruyoruz (CUDA indirmesin ve cache'te kalsın)
+RUN pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu
+
+# 2) Mevcut ve yeni gereksinimleri kuruyoruz (SciPy, FastAPI, Transformers vb.)
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Şimdi diğer tüm kodlarımızı (main.py ve routers klasörünü) kopyalıyoruz
+# 3) Tüm kodlarımızı (main.py, routers/ ve models/) kopyalıyoruz
 COPY . .
 
 # 8000 portunu dışarı açıyoruz
