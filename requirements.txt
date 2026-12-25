@@ -1,7 +1,7 @@
 fastapi
 uvicorn
 scipy
-numpy
+numpy<2.0
 pandas
 pingouin
 statsmodels
