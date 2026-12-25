@@ -15,7 +15,6 @@ RUN pip install --no-cache-dir torch --index-url https://download.pytorch.org/wh
 
 # 2) Mevcut ve yeni gereksinimleri kuruyoruz (SciPy, FastAPI, Transformers vb.)
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
 
 # 3) Tüm kodlarımızı (main.py, routers/ ve models/) kopyalıyoruz
 COPY . .
