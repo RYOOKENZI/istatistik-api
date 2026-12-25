@@ -39,6 +39,10 @@ from routers import ts_volatility
 from routers import ts_advanced
 # ----------------------------------------------
 
+# --- YENİ EKLENEN: NLP / ADE-RADAR ROUTER ---
+from routers import ade
+# --------------------------------------------
+
 app = FastAPI(
     title="StatLabseu API Motoru",
     description="İstatistiksel analizler için veri işleme ve test motoru",
@@ -100,6 +104,10 @@ app.include_router(ts_forecast.router)
 app.include_router(ts_volatility.router)
 app.include_router(ts_advanced.router)
 # -------------------------------------------------------
+
+# --- YENİ EKLENEN: NLP / ADE-RADAR ROUTER DAHİL ET ---
+app.include_router(ade.router)
+# -----------------------------------------------------
 
 
 @app.get("/")
