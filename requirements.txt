@@ -9,3 +9,9 @@ lifelines
 pydantic
 pmdarima
 arch
+
+# --- ADE-Radar (NLP) Paketleri ---
+transformers>=4.44.0
+safetensors>=0.4.5
+scikit-learn
+joblib
